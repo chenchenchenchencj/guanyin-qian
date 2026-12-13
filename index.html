@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观音灵签 · 问二〇二七</title>
+<style>
+:root{
+  --red:#7a1f1f; --red2:#9c2b23; --gold:#c9a227; --gold2:#e8c766;
+  --paper:#f6ecd7; --paper2:#efe0c3; --ink:#3a2a1a; --muted:#7d6a4f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Songti SC","STSong","SimSun",serif;
+  background:radial-gradient(ellipse at 50% -10%,#5a1414 0%,#3d0d0d 55%,#2a0808 100%);
+  color:var(--ink);min-height:100vh;padding:20px 14px 40px;
+}
+.wrap{max-width:520px;margin:0 auto}
+header{text-align:center;color:var(--paper);margin:10px 0 18px}
+header .lotus{font-size:26px;color:var(--gold2);letter-spacing:.6em;text-indent:.6em}
+h1{font-size:30px;letter-spacing:.18em;color:var(--gold2);margin:6px 0 4px;font-weight:700}
+header p{color:#d8c49a;font-size:14px;letter-spacing:.3em}
+.card{
+  background:linear-gradient(180deg,var(--paper),var(--paper2));
+  border:2px solid var(--gold);border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 0 0 5px rgba(201,162,39,.18);
+  padding:22px 20px;margin-bottom:16px;
+}
+label{display:block;font-size:14px;color:var(--muted);letter-spacing:.2em;margin-bottom:8px}
+input[type=text]{
+  width:100%;padding:12px 14px;font-size:17px;font-family:inherit;color:var(--ink);
+  background:#fffaf0;border:1px solid #cbb27f;border-radius:8px;outline:none;
+}
+input[type=text]:focus{border-color:var(--red2);box-shadow:0 0 0 3px rgba(156,43,35,.15)}
+.stage{text-align:center;padding:8px 0 2px}
+.tube-wrap{position:relative;height:210px;display:flex;align-items:flex-end;justify-content:center}
+.stick{
+  position:absolute;bottom:118px;left:50%;width:16px;height:120px;margin-left:-8px;
+  background:linear-gradient(90deg,#e7cf9e,#f7ead0,#e7cf9e);
+  border:1px solid #b8934f;border-radius:4px 4px 2px 2px;
+  transform-origin:50% 100%;opacity:0;z-index:1;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:8px;
+}
+.stick span{writing-mode:vertical-rl;font-size:13px;letter-spacing:.25em;color:var(--red);font-weight:700}
+.stick.out{opacity:1;animation:pop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{0%{transform:translateY(70px) rotate(0)}60%{transform:translateY(-26px) rotate(-7deg)}100%{transform:translateY(-14px) rotate(-4deg)}}
+.tube{
+  position:relative;z-index:2;width:150px;height:150px;
+  background:linear-gradient(90deg,#5c1712,#8c2a20 30%,#a83a2a 50%,#8c2a20 70%,#5c1712);
+  border-radius:10px 10px 16px 16px;border:2px solid #d9b45c;
+  box-shadow:0 8px 18px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;
+}
+.tube::before{content:"";position:absolute;top:-14px;left:6px;right:6px;height:22px;
+  background:radial-gradient(ellipse at center,#2e0a08 55%,#6e1d16 78%,#d9b45c 100%);
+  border-radius:50%;border:2px solid #d9b45c}
+.tube .seal{writing-mode:vertical-rl;color:var(--gold2);font-size:26px;font-weight:700;letter-spacing:.45em;text-indent:.45em;
+  border:1.5px solid rgba(232,199,102,.7);padding:14px 6px;border-radius:6px;background:rgba(0,0,0,.18)}
+.tube.shaking{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:rotate(-3deg) translateX(-3px)}25%{transform:rotate(2.5deg) translateY(-4px)}50%{transform:rotate(-2deg) translateX(3px)}75%{transform:rotate(3deg) translateY(2px)}100%{transform:rotate(-3deg) translateX(-3px)}}
+.btn{
+  display:inline-block;margin-top:18px;padding:13px 42px;font-size:19px;font-family:inherit;font-weight:700;
+  letter-spacing:.35em;text-indent:.35em;color:#fff3d6;cursor:pointer;
+  background:linear-gradient(180deg,var(--red2),var(--red));
+  border:2px solid var(--gold);border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.35);
+  transition:transform .15s, filter .15s;
+}
+.btn:hover{filter:brightness(1.12)} .btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:transparent;color:var(--red);border-color:var(--red2);box-shadow:none;font-size:16px;padding:10px 30px}
+.hint{margin-top:12px;font-size:13px;color:var(--muted);letter-spacing:.15em}
+#result{display:none}
+#result.show{display:block;animation:unfold .8s ease both;transform-origin:50% 0}
+@keyframes unfold{from{opacity:0;transform:perspective(700px) rotateX(-55deg)}to{opacity:1;transform:none}}
+.askline{text-align:center;color:var(--muted);font-size:14px;letter-spacing:.15em;margin-bottom:10px}
+.askline b{color:var(--red);font-size:16px}
+.qhead{text-align:center;border-bottom:1px dashed #c4a96a;padding-bottom:12px;margin-bottom:14px}
+.qno{font-size:15px;color:var(--muted);letter-spacing:.4em}
+.qtitle{font-size:27px;font-weight:700;color:var(--red);letter-spacing:.12em;margin:4px 0}
+.badges{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.badge{padding:4px 16px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.2em;border:1.5px solid}
+.badge.palace{color:var(--muted);border-color:#c4a96a;background:#fffaf0}
+.luck-best{color:#8a5a00;background:linear-gradient(180deg,#ffe9a8,#f5cf5e);border-color:#b8860b}
+.luck-good{color:#7a1f1f;background:#fbe3d5;border-color:#c96a4a}
+.luck-mid{color:#555;background:#e8e2d4;border-color:#a89a7d}
+.luck-low{color:#33555a;background:#dfe8e6;border-color:#5f7f84}
+.luck-bad{color:#e8f0ee;background:#2e4a4e;border-color:#2e4a4e}
+.poem{display:flex;flex-direction:row-reverse;justify-content:center;gap:18px;padding:16px 6px 10px}
+.poem div{writing-mode:vertical-rl;font-size:21px;letter-spacing:.28em;line-height:1.5;color:var(--ink);font-weight:600}
+.sec{margin-top:14px}
+.sec h3{font-size:14px;color:var(--red2);letter-spacing:.5em;margin-bottom:6px}
+.sec p{font-size:16.5px;line-height:1.85}
+.jiao{text-align:center}
+.cups{display:flex;gap:26px;justify-content:center;margin:14px 0 6px}
+.cup{width:64px;height:38px;position:relative;transition:transform .5s}
+.cup i{position:absolute;inset:0;display:block;
+  background:linear-gradient(180deg,#a83a2a,#6e1d16);
+  border:2px solid #d9b45c;border-radius:64px 64px 8px 8px/38px 38px 8px 8px}
+.cup.flat i{background:linear-gradient(180deg,#f0dcae,#d9bc7e);border-radius:8px 8px 64px 64px/8px 8px 38px 38px}
+.cup.toss{animation:toss .65s ease}
+@keyframes toss{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-46px) rotate(200deg)}100%{transform:translateY(0) rotate(360deg)}}
+.jiao-result{font-size:17px;font-weight:700;color:var(--red);min-height:26px;letter-spacing:.1em}
+.jiao-count{font-size:13px;color:var(--muted);margin-top:2px;letter-spacing:.15em}
+.actions{text-align:center}
+.actions .btn{margin:6px 5px 0}
+#history{display:none}
+#history.show{display:block}
+#history h3{font-size:14px;color:var(--red2);letter-spacing:.5em;margin-bottom:10px;text-align:center}
+#histList{list-style:none}
+#histList li{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px dashed #d5c193;font-size:15px}
+#histList li:last-child{border-bottom:none}
+footer{text-align:center;color:#b79b6d;font-size:12px;line-height:1.9;letter-spacing:.1em;margin-top:6px}
+@media (max-width:400px){.poem{gap:12px}.poem div{font-size:18px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lotus">❀ ❀ ❀</div>
+    <h1>观音灵签 · 问二〇二七</h1>
+    <p>心 诚 则 灵 · 一 事 一 签</p>
+  </header>
+
+  <div class="card">
+    <label for="ask">所 问 之 事</label>
+    <input type="text" id="ask" value="2027 年命运" maxlength="40">
+    <div class="stage">
+      <div class="tube-wrap">
+        <div class="stick" id="stick"><span id="stickText">观音灵签</span></div>
+        <div class="tube" id="tube"><div class="seal">观音灵签</div></div>
+      </div>
+      <button class="btn" id="drawBtn">摇 签</button>
+      <div class="hint" id="hint">默念所问之事，再点摇签</div>
+    </div>
+  </div>
+
+  <div class="card" id="result">
+    <div class="askline">所问：<b id="rAsk"></b></div>
+    <div class="qhead">
+      <div class="qno" id="rNo"></div>
+      <div class="qtitle" id="rTitle"></div>
+      <div class="badges">
+        <span class="badge" id="rLuck"></span>
+        <span class="badge palace" id="rPalace"></span>
+      </div>
+    </div>
+    <div class="poem" id="rPoem"></div>
+    <div class="sec"><h3>诗 意</h3><p id="rShiyi"></p></div>
+    <div class="sec"><h3>解 曰</h3><p id="rJieyue"></p></div>
+  </div>
+
+  <div class="card jiao" id="jiaoCard" style="display:none">
+    <h3 style="font-size:14px;color:var(--red2);letter-spacing:.5em">掷 筊 确 认（可选）</h3>
+    <div class="cups"><div class="cup" id="cup1"><i></i></div><div class="cup" id="cup2"><i></i></div></div>
+    <div class="jiao-result" id="jiaoResult"></div>
+    <div class="jiao-count" id="jiaoCount">连掷三次圣杯，方为菩萨确认此签</div>
+    <div class="actions"><button class="btn ghost" id="jiaoBtn">掷 筊</button></div>
+  </div>
+
+  <div class="actions" id="againWrap" style="display:none">
+    <button class="btn" id="againBtn">再抽一签</button>
+  </div>
+
+  <div class="card" id="history">
+    <h3>本 次 抽 签 记 录</h3>
+    <ul id="histList"></ul>
+  </div>
+
+  <footer>签文底本为通行观音灵签百签本，仅供娱乐参考<br>心诚则灵，命运终在自己手中</footer>
+</div>
+
+<script>
+const QIAN = [{"n": 1, "title": "钟离成道", "luck": "上上", "palace": "子宫", "poem": ["天开地辟结良缘", "日吉时良万事全", "若得此签非小可", "人行中正帝王宜"], "shiyi": "盘古初开天地之象，诸事皆吉也。", "jieyue": "急速兆速 年未值时 观音降笔 先报君知"}, {"n": 2, "title": "苏秦不第", "luck": "中下", "palace": "子宫", "poem": ["鲸鱼未化守江湖", "未许升腾离碧波", "异日峥嵘身变态", "从教一跃禹门过"], "shiyi": "鲸鱼未变之象，凡事忍耐待时也", "jieyue": "得忍且忍 得耐且耐 须待时至 功名还在"}, {"n": 3, "title": "董永遇仙", "luck": "下下", "palace": "子宫", "poem": ["冲风冒雨去还归", "役役劳身似燕儿", "衔得泥来成垒後", "到头垒坏复成泥"], "shiyi": "燕子衔坭之象 凡事劳心费力也", "jieyue": "千般用计 晨昏不停，谁知此事 到底劳心"}, {"n": 4, "title": "玉莲会十朋", "luck": "中中", "palace": "子宫", "poem": ["菱花镜破复重圆", "女再求夫男再婚", "自此门闾重改换", "更添福棱与儿孙"], "shiyi": "古镜重圆之象，凡事劳心有贵也。", "jieyue": "淘沙见金 骑龙踏虎 虽是劳心 于中有补"}, {"n": 5, "title": "刘晨遇仙", "luck": "中平", "palace": "子宫", "poem": ["一锄掘地要求泉", "努力求之得最先", "无意俄然遇知己", "相逢携手上青天"], "shiyi": "锥地求泉之象，凡事先难后易也。", "jieyue": "欲望心事 西方可求 不如莫动 立地可谋"}, {"n": 6, "title": "仁贵遇主", "luck": "中平", "palace": "丑宫", "poem": ["投身岩下饲于虎", "须是还他大丈夫", "舍己也应难再得", "通行天下此人无"], "shiyi": "投岩铜鸟之象，凡事宜顺吉之兆。", "jieyue": "食用无鱼 身清喜贫 待时利乐 权与概人"}, {"n": 7, "title": "苏娘走难", "luck": "下下", "palace": "丑宫", "poem": ["奔波役役重重险", "带水拖泥又渡山", "更虑他方求别用", "千山万水未能还"], "shiyi": "拖泥带水之象，凡事守旧则吉也。", "jieyue": "退身可得 进步为难 只宜守旧 莫望高板"}, {"n": 8, "title": "姚能遇仙", "luck": "上上", "palace": "丑宫", "poem": ["岁寒松柏古栽培", "雨雪风霜总不摧", "异日必当成大用", "功名作个栋梁材"], "shiyi": "松柏茂林之象，凡事有贵气也。", "jieyue": "路上亨通 终身有功 田蚕丰熟 家道兴隆"}, {"n": 9, "title": "孔明点将", "luck": "上上", "palace": "寅宫", "poem": ["劳君问我心中事", "此意偏宜说向公", "一片灵台明似镜", "恰如明月正当空"], "shiyi": "皎月当空之象，凡事光明通气也。", "jieyue": "心中正直 理顺法宽 圣无私语 终有分明"}, {"n": 10, "title": "庞涓观阵", "luck": "下下", "palace": "寅宫", "poem": ["柜藏无价宝和珍", "只管他乡外处寻", "好似将灯来觅火", "不如安静莫劳心"], "shiyi": "持灯觅火之象，凡事待时成就也。", "jieyue": "姻缘会遇 何事不成 须无限意 眼前是真"}, {"n": 11, "title": "书荐姜维", "luck": "上上", "palace": "寅宫", "poem": ["欲求好事喜非常", "争奈姻婚只暂忙", "毕竟到头成好事", "贵人接引贵人乡"], "shiyi": "因祸得福之象，凡理营谋吉利也。", "jieyue": "有意兴变 到底安然 若问用事 只近贵人"}, {"n": 12, "title": "武吉遇师", "luck": "上上", "palace": "寅宫", "poem": ["时临否极泰当来", "抖擞从君出暗埃", "若遇卯寅佳信至", "管教立志事和谐"], "shiyi": "祸中有福之象，凡事先凶后吉也。", "jieyue": "换麻得丝 系人双足 要见分明 因祸得福"}, {"n": 13, "title": "罗通拜帅", "luck": "上上", "palace": "寅宫", "poem": ["自小生身富贵家", "眼前万事总奢华", "蒙君赐受金鱼袋", "四海传名足可夸"], "shiyi": "龙门得遇之象，凡事有变大吉也。", "jieyue": "囚人逢赦 病即安然 龙门得遇 名遍皇都"}, {"n": 14, "title": "子牙弃官", "luck": "大吉", "palace": "卯宫", "poem": ["宛如仙鹤出樊笼", "脱却羁縻处处通", "南北东西无障碍", "任君直上九霄中"], "shiyi": "仙鹤离笼之象，凡事先凶后吉也。", "jieyue": "任意无虞 路有亨通 随心所欲 逍遥如人(神)"}, {"n": 15, "title": "苏秦得志", "luck": "下下", "palace": "卯宫", "poem": ["触人口气最难吞", "忽有灾危祸到门", "卵破巢空无宿处", "深为稳便把心存"], "shiyi": "鸟鹊巢(离)林之象，凡事到底应心也。", "jieyue": "若人得怨 何时可伸 好言不信 守旧待时"}, {"n": 16, "title": "叶梦熊朝帝", "luck": "中上", "palace": "卯宫", "poem": ["攒眉思虑暂时开", "咫尺云开见日来", "宛似污泥中片玉", "良工一举出尘埃"], "shiyi": "阴阳和合之象，凡事所谋皆吉也。", "jieyue": "得处无失 损中有益 小人逢凶 君子顺吉"}, {"n": 17, "title": "曹操话梅止渴", "luck": "中下", "palace": "卯宫", "poem": ["莫听闲言与是非", "晨昏只好念阿弥", "若将妄语为真实", "画饼如何疗得饥"], "shiyi": "画饼充饥之象，凡事多虚少实也。", "jieyue": "心中不定 枉看经文 恰似书饼 食也难吞"}, {"n": 18, "title": "曹国舅为仙", "luck": "上上", "palace": "卯宫", "poem": ["金乌西坠兔东临", "日夜循环恒古今", "僧道得之无不利", "工商农士各开心"], "shiyi": "阴阳消长之象，凡事遂意之兆也。(金乌指太阳，玉兔指月亮)", "jieyue": "心中无事 所作有功 如弓上箭 一发当空"}, {"n": 19, "title": "子仪封王", "luck": "下中", "palace": "辰宫", "poem": ["急水滩头放艇时", "狂风作浪欲何为", "待他浪静风停後", "稳载船归过不危"], "shiyi": "船行急滩之象，凡事守旧待时也", "jieyue": "急水下船 险处待时 若问营谋 不可施为"}, {"n": 20, "title": "姜太公遇文王", "luck": "上上", "palace": "辰宫", "poem": ["当春久雨喜初晴", "玉兔金乌渐渐明", "旧事已成新事遂", "看看一跳入蓬瀛"], "shiyi": "久雨初晴之象，凡事遂意也。", "jieyue": "神佛扶持 有灾无危 遂生平志 到底荣归"}, {"n": 21, "title": "李旦龙凤配合", "luck": "上吉", "palace": "辰宫", "poem": ["阴阳道合总由天", "女嫁男婚岂偶然", "但看龙蛇堪运动", "熊罴叶梦喜团圆"], "shiyi": "阴阳道合之象，凡事和合大吉也。", "jieyue": "谋望从心 婚姻孕男 资财进益 更利田蚕"}, {"n": 22, "title": "六郎逢救", "luck": "上吉", "palace": "巳宫", "poem": ["四郊田亩皆枯竭", "久旱俄然三日霖", "花果草芽俱润泽", "始知一雨值千金"], "shiyi": "旱逢甘雨之象，凡事难中有救也。", "jieyue": "田蚕倍熟 命运渐来 病遇良药 行人便回"}, {"n": 23, "title": "怀德招亲", "luck": "上中", "palace": "巳宫", "poem": ["欲攀仙桂蟾宫去", "岂虑天门不开放", "谋望一般音信好", "高人自送岭头来"], "shiyi": "手扳仙桂之象，凡事必有贵人也。", "jieyue": "商贾利益 行藏有危 病安讼遂 尽可施为"}, {"n": 24, "title": "殷郊遇师", "luck": "下下", "palace": "巳宫", "poem": ["不成邻里不成家", "水泡痴人似落花", "若问君恩难得力", "到头毕竟事如麻"], "shiyi": "痴人道塞之象，凡事守旧待时也。", "jieyue": "是非莫说 必须仔细 心正理直 方免灾危"}, {"n": 25, "title": "姚能受职", "luck": "上中", "palace": "巳宫", "poem": ["过了忧危事几重", "从今再历永无凶", "宽心自有宽心计", "得遇高人护圣功"], "shiyi": "古井逢泉之象，凡事贵人成就也。", "jieyue": "讼终有理 病得安全 出入求谋 古井逢泉"}, {"n": 26, "title": "钟馗得道", "luck": "下平", "palace": "巳宫", "poem": ["上下传来事总虚", "天边接得一封书", "书中许我功名事", "直待终时亦是无"], "shiyi": "虚名之象，凡事虚多少实宜守旧也。", "jieyue": "上下心烦 求间不闲 欲望功名 守旧安身"}, {"n": 27, "title": "刘基谏主", "luck": "中中", "palace": "午宫", "poem": ["一谋一用一番机", "虑后疑前不敢为", "时至自然逢贵人", "银墙铁壁好安居"], "shiyi": "屋好墙壁之象，凡事稳当无险也。", "jieyue": "改旧从新 寒花遇春 从前阻滞 今得清心"}, {"n": 28, "title": "包公寻李后", "luck": "上上", "palace": "午宫", "poem": ["东方月上正婵娟", "顷刻云遮月半边", "莫道圆时还又缺", "须教缺处复重圆"], "shiyi": "月被云遮之象，凡事昏迷未定也。", "jieyue": "浮云遮月 不须疑惑 等待云收 便见收获"}, {"n": 29, "title": "赵子龙救阿斗", "luck": "大吉", "palace": "午宫", "poem": ["宝剑光芒出匣时", "匣中应不被尘欺", "贵人亲手提携起", "尽可防身更勿疑"], "shiyi": "宝剑出匣之象，凡事有威有势也。", "jieyue": "宝剑出匣 光辉万里 贵人指引 无不欢美"}, {"n": 30, "title": "棋盘大会", "luck": "下下", "palace": "午宫", "poem": ["劝君切莫向他求", "似鹤飞来暗箭投", "若去采薪蛇伏草", "恐遭毒手也堪忧"], "shiyi": "安份守己之象，凡事小心谨防也。", "jieyue": "闭口合齿 他事莫理 若有亏心 到头害己"}, {"n": 31, "title": "佛印会东坡", "luck": "中中", "palace": "未宫", "poem": ["清闲无事静处坐", "饥时吃饭困时卧", "放下身心不用忙", "必定不遭殃与祸"], "shiyi": "守旧安然之象，凡事待时则吉也。", "jieyue": "守旧安然 叩问神仙 直待时来 事亦偶然"}, {"n": 32, "title": "刘备求贤", "luck": "中下", "palace": "未宫", "poem": ["渺渺前途事可疑", "石中藏玉有谁知", "一朝良匠分明剖", "始觉其中碧玉奇"], "shiyi": "守旧安然之象，凡事待时则吉也。", "jieyue": "宝在石中 异人少知 直待分明 尽可施为"}, {"n": 33, "title": "咬金聘仁贵", "luck": "中中", "palace": "未宫", "poem": ["石藏美玉在中心", "得指何须向外寻", "直待高人来剖析", "宽心犹要更宽心"], "shiyi": "藏玉外觅之象，凡事待时可也。", "jieyue": "内藏金玉 何必外寻 遇贵指引 不须劳心"}, {"n": 34, "title": "桃园结义", "luck": "上上", "palace": "未宫", "poem": ["出入行藏礼义恭", "言必忠良听必聪", "心下了然俱洞澈", "光明如日正当空"], "shiyi": "红日当空正照之象，凡事遂意也。", "jieyue": "心中无事 秋水澄清 不须疑惑 事自然成"}, {"n": 35, "title": "唐僧取经", "luck": "上上", "palace": "申宫", "poem": ["衣冠重整旧家风", "道是无功却有功", "扫却当途荆棘碍", "三人共议事和同"], "shiyi": "衣冠重整之象，凡事先难后易也。", "jieyue": "不用忧疑 自有佳期 若问前程 前路可宜"}, {"n": 36, "title": "湘子遇宝", "luck": "上上", "palace": "申宫", "poem": ["目前病讼不须忧", "实地资财尽可求", "恰好系猿今脱锁", "得归仙洞去来游"], "shiyi": "猿猴脱锁之象，凡事先难后易也。", "jieyue": "脱除了事 且自宽心 待得时来 堪寻正路"}, {"n": 37, "title": "李靖归山", "luck": "下下", "palace": "申宫", "poem": ["欲问身安运泰时", "风中灯烛不相宜", "争如收拾深堂坐", "庶免光摇静处明"], "shiyi": "风摇灯烛之象，凡事守常则吉也。", "jieyue": "静处安身 待命守时 动惹非福 守旧无疑"}, {"n": 38, "title": "何文秀遇难", "luck": "中平", "palace": "申宫", "poem": ["镜月当空出匣时", "刹那云雾暗昏迷", "宽心守时浮云散", "更改相宜可望为"], "shiyi": "云雾遮月之象，凡事未遂守旧也。", "jieyue": "家道忧凶 人口有灾 祈福保庆 犹恐破财"}, {"n": 39, "title": "姜女寻夫", "luck": "下下", "palace": "酉宫", "poem": ["天边消息应难问", "切莫私心强望求", "若把石头磨作镜", "精神枉费一时休"], "shiyi": "守常安静之象，凡事守己则吉也。", "jieyue": "千般用计 徒劳无功 不如守旧 着甚来由"}, {"n": 40, "title": "武则天登位", "luck": "中平", "palace": "酉宫", "poem": ["红轮西坠兔东升", "阴长阳消是两形", "若是女人占此卦", "增添福禄称心情"], "shiyi": "阴长阳消之象，凡事先难后易也。", "jieyue": "阴利女人 不宜男子 若是求谋 先凶后吉"}, {"n": 41, "title": "董卓收吕布", "luck": "下下", "palace": "酉宫", "poem": ["无限好事君须记", "恰如认贼作为子", "莫贪眼下有些甜", "可虑他时还受苦"], "shiyi": "认贼做子之象，凡事认假作真也。", "jieyue": "只这一着 君子莫错 牢记在心 不生寂寞"}, {"n": 42, "title": "有莲见母", "luck": "上上", "palace": "酉宫", "poem": ["君垂恩泽润无边", "覆祷祈穰没党偏", "一切有情皆受用", "均沾乐利得周全"], "shiyi": "天垂恩泽之象，凡事成就大吉也。", "jieyue": "天皇恩降 始终莫忘 晨昏礼佛 可宜烧香"}, {"n": 43, "title": "行者得道", "luck": "大吉", "palace": "戌宫", "poem": ["天地交泰万物新", "自形自色自怡神", "森罗万象皆精彩", "事事合谐得称人"], "shiyi": "天地交泰之象，凡事大吉无危也。", "jieyue": "天生万物 谋望皆通 福德相助 瑞气匆匆"}, {"n": 44, "title": "姜维邓艾斗阵", "luck": "中中", "palace": "戌宫", "poem": ["棋逢敌手要藏机", "黑白盘中未决时", "到底欲知谁胜负", "须教先著相机宜"], "shiyi": "棋逢敌手之象，凡事用机关则吉也。", "jieyue": "欲求心事 恰如围棋 到底胜败 宜用心机"}, {"n": 45, "title": "仁宗遇仙", "luck": "上上", "palace": "戌宫", "poem": ["温柔自是胜强刚", "行善于门大吉昌", "若是有人占此卦", "宛如正渴遇琼浆"], "shiyi": "积善温柔之象，凡事贵人和合也。", "jieyue": "天地有感 应验非常 佛神护佑 得之莫忘"}, {"n": 46, "title": "渭水钓鱼", "luck": "上平", "palace": "戌宫", "poem": ["劝君耐守旧生涯", "把定身心莫听邪", "直待有人轻著力", "满园枯木再开花"], "shiyi": "枯木生花之象，凡事自有成就也。", "jieyue": "守旧守旧 事自成就 动则多殃 静则无咎"}, {"n": 47, "title": "梁灏登科", "luck": "上", "palace": "亥宫", "poem": ["锦上添花色更鲜", "运来禄马喜双全", "时人莫讶功名晚", "一举登科四海传"], "shiyi": "锦上添花之象，凡事大吉大利也。", "jieyue": "守旧变新 名就功成 遂平生志 尽皆是命"}, {"n": 48, "title": "韩信挂帅", "luck": "中", "palace": "亥宫", "poem": ["灵鸟秋来化作鹏", "翱翔得意尽飞腾", "直冲万里云霄外", "任是诸禽总不能"], "shiyi": "鲲鹏兴变之象，凡事有变动大吉也。", "jieyue": "鲲化为鹏 万禽不能 桂香一折 福禄自增"}, {"n": 49, "title": "王祥求鲤", "luck": "下下", "palace": "亥宫", "poem": ["营图万事若水澌", "何必悭贪苦所为", "只好靜心闲处坐", "待他兴变复奚疑"], "shiyi": "水结成冰之象，凡事不用枉求也。", "jieyue": "水结成冰 冰消成水 若是营谋 到底如是"}, {"n": 50, "title": "陶朱归五湖", "luck": "大吉", "palace": "亥宫", "poem": ["五湖四海尽行船", "高挂风帆把舵坚", "幸得顺风随所至", "满船宝贝称心田"], "shiyi": "顺风撑船之象，凡事皆顺大吉也。", "jieyue": "自在悠游 不须着力 财禄重重 无不欣美"}, {"n": 51, "title": "孔明入川", "luck": "上平", "palace": "子宫", "poem": ["夏日初临日正长", "人皆愁恼热非常", "天公也解诸人意", "故遣薰风特送凉"], "shiyi": "人人愁热之象，凡事随心从意也。", "jieyue": "进退莫疑 自有佳期 营谋用度 不须妄为"}, {"n": 52, "title": "太白醉捞明月", "luck": "下下", "palace": "子宫", "poem": ["水中捉月费功夫", "费尽功夫却又无", "莫信闲言并浪论", "枉拋心力也难图"], "shiyi": "贪求费力之象，凡事劳心费力也。", "jieyue": "言语难思 费力劳心 宅中忧恼 待遇贵人"}, {"n": 53, "title": "刘备招亲", "luck": "上上", "palace": "子宫", "poem": ["失意翻成得意时", "龙吟虎啸两相宜", "青云有路终须到", "许我功名必可期"], "shiyi": "龙吟虎啸之象，凡事顺意有望也。", "jieyue": "教去即去 教住即住 自有亨通 到头必利"}, {"n": 54, "title": "马超追曹", "luck": "下下", "palace": "子宫", "poem": ["梦中得宝醒来无", "应说巫山只是虚", "苦问婚姻并病讼", "别寻生路得相宜"], "shiyi": "梦中得宝之象，凡事枉费心力也。", "jieyue": "物在水中 形影长短 皆有分定 不用商量"}, {"n": 55, "title": "周武王登位", "luck": "大吉", "palace": "丑宫", "poem": ["父贤傅子子傅孙", "衣禄丰盈富在天", "金马玉堂人快乐", "饥时吃饭困时眠"], "shiyi": "接竹引泉之象，凡事谋望大吉也。", "jieyue": "接竹引泉 流传不绝 君子谋望 无不欣悦"}, {"n": 56, "title": "禄山谋反", "luck": "中平", "palace": "丑宫", "poem": ["涧小石粗流水响", "力劳撑驾恐参伤", "路须指出前江去", "风静潮平尽不妨"], "shiyi": "船行小滩之象，凡事有贵人助也。", "jieyue": "营谋用事 劳心费力，守旧待时 凡事大吉"}, {"n": 57, "title": "董仲寻亲", "luck": "上中", "palace": "丑宫", "poem": ["闻是闻非风过耳", "好衣好禄日当空", "君须记取他年事", "汝意还同我意同"], "shiyi": "孩儿见母亲之象，凡事贵人大吉也。", "jieyue": "所作谋望 皆大欢喜 从公用力 如子逢娘"}, {"n": 58, "title": "文王问卜", "luck": "中平", "palace": "丑宫", "poem": ["忠言善语君须记", "莫向他方求别艺", "劝君安守旧生涯", "除却有余都不是"], "shiyi": "守常待时之象，凡事守旧则吉也。", "jieyue": "得住且住 可取且踞 莫宜别事 只宜守旧"}, {"n": 59, "title": "张良隐山", "luck": "中平", "palace": "寅宫", "poem": ["直上高楼去避身", "四边达处是荆榛", "谁知造物安排定", "得意番成失意人"], "shiyi": "守旧随时之象，凡事待时则吉也。", "jieyue": "如醉饮酒 只宜守旧 直待时来 无灾无咎"}, {"n": 60, "title": "赤壁鏖兵", "luck": "下下", "palace": "寅宫", "poem": ["抱薪救火火增烟", "烧却三千及大千", "若问营谋并出入", "不如收拾莫忧燃"], "shiyi": "抱薪救火之象，凡事亦自谨防也。", "jieyue": "千般用计 不如莫动 一旦相惹 恐祸归身"}, {"n": 61, "title": "苏小妹难夫", "luck": "大吉", "palace": "寅宫", "poem": ["日上吟诗月下歌", "逢场作戏笑呵呵", "相逢会处难藏隐", "喝采齐声嗹哩罗"], "shiyi": "守旧随时之象，凡事待时吉利也。", "jieyue": "佳人在屋 吟唱诗曲 一片欢心 命中祸福"}, {"n": 62, "title": "唐僧得道", "luck": "中中", "palace": "寅宫", "poem": ["晨昏全赖佛扶持", "虽是逢危不见危", "若得贵人来接引", "此时福禄自相随"], "shiyi": "平平稳稳 四方名显 改旧从新 亦无凶险", "jieyue": "游才得过关。古今奇观。"}, {"n": 63, "title": "女娲氏炼石", "luck": "下下", "palace": "卯宫", "poem": ["昔日行船失了针", "今朝依旧海中寻", "若还寻得原针在", "也费功夫也费心"], "shiyi": "海中寻针之象，凡事费心劳力也。", "jieyue": "福是禄基 禄是福种 说得分明 切宜守谨"}, {"n": 64, "title": "马前覆水", "luck": "下下", "palace": "卯宫", "poem": ["譬若金鳞放碧漪", "暗遭罗网四边围", "思量无计翻身出", "命到泉关苦独悲"], "shiyi": "鱼遭罗网之象，凡事亦宜提防也。", "jieyue": "屋下安身 祸从天降 早觉先防 免遭其殃"}, {"n": 65, "title": "孙膑困庞涓", "luck": "下下", "palace": "卯宫", "poem": ["眼前欢喜未为欢", "危不危兮安不安", "割肉成疮因甚事", "不如守旧待时来"], "shiyi": "割肉成疮之象，凡事只宜守旧待时。", "jieyue": "知止则止 知宽自宽 割自身肉 疾痛一般"}, {"n": 66, "title": "霸王被困", "luck": "下下", "palace": "卯宫", "poem": ["路险马行人去远", "失群羊困虎相当", "危滩船过风翻浪", "春暮花残天降霜"], "shiyi": "船破下滩之象，凡事险阻提防也。", "jieyue": "守旧待时 安静无咎 不用求谋 自在悠游"}, {"n": 67, "title": "金星试窦儿", "luck": "上上", "palace": "卯宫", "poem": ["一条金秤等君心", "无减无增无重轻", "为是平生心性直", "文章不识义皆明"], "shiyi": "心平正直之象，凡事安稳无凶也。", "jieyue": "心平正直 到底清平 只依本份 天下太平"}, {"n": 68, "title": "郭汾阳祝寿", "luck": "上上", "palace": "卯宫", "poem": ["门庭清吉梦祯祥", "积善于门大吉昌", "讼理婚成蚕又熟", "病逢良药得安康"], "shiyi": "春梦百花之象，凡事贵人大吉也。", "jieyue": "春深日暖 百花自开 事莫迟疑 从人显达"}, {"n": 69, "title": "梅开二度", "luck": "中上", "palace": "辰宫", "poem": ["冬来岭上一枝梅", "叶落枯枝总不摧", "探得阳春消息近", "依然还我作花魁"], "shiyi": "梅花占魁之象，凡事宜迟则吉也。", "jieyue": "一箭射空 当空不空 待等春来 彩在其中"}, {"n": 70, "title": "李密反唐", "luck": "下下", "palace": "辰宫", "poem": ["朝朝役役恰如蜂", "飞来飞去西复东", "春暮花残无觅处", "此身不恋旧丛中"], "shiyi": "蜜蜂采花之象，凡事劳心费力也。", "jieyue": "终朝春色 久雨不晴 求谋动用 不如安静"}, {"n": 71, "title": "文君访相如", "luck": "下下", "palace": "辰宫", "poem": ["谁知爱宠遇强徒", "女子当年嫁二夫", "自是一弓施两箭", "骑龙跨马上安居"], "shiyi": "一弓架两箭之象，凡事再合则吉也。", "jieyue": "不出重重 事由天命 振放中开 切宜谨守"}, {"n": 72, "title": "王莽求贤", "luck": "下下", "palace": "辰宫", "poem": ["弄蜂须要求他蜜", "犹恐遭他尾上针", "虽是眼前无异路", "暗里深藏荆棘林"], "shiyi": "雷发百虫之象，凡事遇贵人吉兆也。", "jieyue": "雷发时转 出入两存 一朝变化 直到天门"}, {"n": 73, "title": "陈桥兵变", "luck": "上上", "palace": "巳宫", "poem": ["春雷震起蛰中虫", "脱却凡尘出旧墉", "忽遇风云交际处", "自然变化得成龙"], "shiyi": "似鹄投水之象，凡事多虚少实也。", "jieyue": "进身可得 退步为难 低头直去 悉在其中"}, {"n": 74, "title": "秦败擒三帅", "luck": "下下", "palace": "巳宫", "poem": ["慵飞野鹤自投笼", "欲举鹏霄落陷中", "南北东西浑障碍", "此身憔悴恨无穷"], "shiyi": "抱虎过山之象，凡事险凶惊恐也。", "jieyue": "惊险重重 前程有阻 若问求谋 到底辛苦"}, {"n": 75, "title": "伍员夜出昭关", "luck": "中下", "palace": "午宫", "poem": ["宛如抱虎过山前", "战战竞竞胆碎寒", "幸得山前逢妙手", "方能保得一身安"], "shiyi": "抱虎过山之象，凡事险凶惊恐也。", "jieyue": "惊险重重 前程有阻 若问求谋 到底辛苦"}, {"n": 76, "title": "洪武看牛", "luck": "上中", "palace": "午宫", "poem": ["鱼龙混杂意和同", "耐守寒潭未济中", "不觉一朝头角耸", "禹门一跳到天宫"], "shiyi": "鱼龙未变之象，凡事待时至可也。", "jieyue": "虽是滋基 也要待时 营谋自本 切莫妄为"}, {"n": 77, "title": "捧璧归赵", "luck": "下中", "palace": "午宫", "poem": ["梦中说梦获多财", "身外浮名总莫猜", "水远山遥难信定", "贵人一指笑颜开"], "shiyi": "梦中得宝之象，凡事虚多少实也。", "jieyue": "如梦说梦 声明莫望 只待好时 贵人指示"}, {"n": 78, "title": "临潼救驾", "luck": "上中", "palace": "午宫", "poem": ["冷水来浇白雪洋", "不寒不热自温凉", "要行天下无他事", "惟有中藏一艺强"], "shiyi": "平善用事之象，凡事平稳大吉也。", "jieyue": "囚人逢赦 病遇良医 求财谋望 贵人指示"}, {"n": 79, "title": "暗扶倒铜旗", "luck": "上中", "palace": "午宫", "poem": ["虚空结愿结人缘", "保得人安愿未还", "得兔忘蹄真绝迹", "敢将初誓谩轻瞒"], "shiyi": "信实莫信虚之象，凡事守旧之兆也。", "jieyue": "人有我见 心不用忙 观音指示 切莫轻慢"}, {"n": 80, "title": "智远投军", "luck": "上上", "palace": "未宫", "poem": ["直上高山去学仙", "岂知一旦帝王宣", "青天白日常明照", "志在声名四海传"], "shiyi": "贵人接引之象，凡事和合大吉也。", "jieyue": "有始有终 莫向西东 心中用事 贵人重重"}, {"n": 81, "title": "风送滕王阁", "luck": "中中", "palace": "未宫", "poem": ["庭前叶落暮秋时", "行客奔程亦若飞", "谢得天公轻著力", "顺风相送宝船归"], "shiyi": "梧桐落叶之象，凡事先凶后吉也。", "jieyue": "心中取事 天必从之 营谋用事 尽可施为"}, {"n": 82, "title": "火烧葫芦谷", "luck": "中中", "palace": "未宫", "poem": ["炎炎烈火焰烧天", "焰里还生一朵莲", "到底永成根不坏", "依然生叶色新鲜"], "shiyi": "火里生莲之象，凡事似险非险也。", "jieyue": "虽然逢险 不损其身 营谋用事 皆遇贵人"}, {"n": 83, "title": "李渊登位", "luck": "中上", "palace": "未宫", "poem": ["譬若初三四五蟾", "半无半有未完全", "须教十五良宵夜", "到处清光到处圆"], "shiyi": "月缺未圆之象，凡事候时则吉也。", "jieyue": "守旧待时 如月初出 待等圆时 无有不吉"}, {"n": 84, "title": "庄子试妻", "luck": "下下", "palace": "未宫", "poem": ["因名丧德不和同", "切忌忙中变作凶", "醉后不知何处去", "青松影里睡朦胧"], "shiyi": "寒鱼离水之象，凡事不可移动也。", "jieyue": "寒鱼离水 美中不足 若问营谋 不如莫作"}, {"n": 85, "title": "韩文公遇雪", "luck": "上上", "palace": "申宫", "poem": ["重开山后藏前事", "万宝园中可再图", "醉咏新诗添逸兴", "贵人接引上云衢"], "shiyi": "春尽花开之象，凡事主后改变也。", "jieyue": "老者用求 春残再开 欲求名利 晚遇横财"}, {"n": 86, "title": "商辂中三元", "luck": "大吉", "palace": "申宫", "poem": ["春来花发映阳台", "万里舟行进宝来", "跃过禹门三级浪", "恰如平地一声雷"], "shiyi": "上朝见帝之象，凡事大吉大利也。", "jieyue": "朝帝受职 如贫得宝 谋望从心 卦中第一"}, {"n": 87, "title": "咬金探地穴", "luck": "中平", "palace": "申宫", "poem": ["人行半岭日衔山", "峻险崎岩未可攀", "仰望上天垂护佑", "此身犹在太虚间"], "shiyi": "淘沙见金人处险境之象，凡事有贵人之兆也。", "jieyue": "凿石见玉 淘沙见金 须要着力 只是劳心"}, {"n": 88, "title": "庞洪畏包公", "luck": "下下", "palace": "酉宫", "poem": ["木雕一虎在山林", "远望威容意不禁", "纵说不妨终可畏", "此身如人大江心"], "shiyi": "木虎有威之象，凡事虚惊少实也。", "jieyue": "炉头点雪 似耳旁风 可宜作福 后吉前凶"}, {"n": 89, "title": "大看瑶花", "luck": "上上", "palace": "酉宫", "poem": ["出人营谋大吉昌", "无瑕玉在石中藏", "如今幸得高人指", "获宝从心喜不常"], "shiyi": "石藏珍宝之象，凡事称心大吉也。", "jieyue": "如石藏宝 贵人指示 得宝称心 欢怀得意"}, {"n": 90, "title": "苇佩遇仙", "luck": "上上", "palace": "酉宫", "poem": ["忽朝一信下天墀", "宝贝船装满载归", "若问前程成底事", "始终应得贵人提"], "shiyi": "功名成就之象，凡事宜进大吉也。", "jieyue": "若问功名 前有贵人 理添喜气 财禄丰盈"}, {"n": 91, "title": "三战吕布", "luck": "上上", "palace": "酉宫", "poem": ["好把悉眉须展开", "大才大用荐将来", "一条大路平如掌", "凡有施为总称怀"], "shiyi": "前途显运之象，凡事通泰大吉也。", "jieyue": "一条大路 可向前行 心中用事 只可向前"}, {"n": 92, "title": "蔡卿报恩", "luck": "上上", "palace": "酉宫", "poem": ["经商得利称心怀", "福禄荣华倍获财", "若问进身谋望事", "秀才一举状元回"], "shiyi": "自小为商之象，凡事勤俭无忧也。", "jieyue": "自小至大 无阻无碍 营谋得意 功名顺遂"}, {"n": 93, "title": "高君保招亲", "luck": "中中", "palace": "戌宫", "poem": ["鸾凤翎毛雨压垂", "此时应被雀轻欺", "忽朝一日云霄霁", "依旧还教振羽衣"], "shiyi": "鸾凤被雨之象，凡事待时大利也。", "jieyue": "小人日盛 君子莫为 只宜守己 待时施为"}, {"n": 94, "title": "伯牙访友", "luck": "中平", "palace": "戌宫", "poem": ["小人君子别贤愚", "事有差讹合是非", "琴遇知音当鼓操", "争如定静得便宜"], "shiyi": "要逢知己之象，凡事守常则吉也。", "jieyue": "知音方许 闲事莫理 待得贵人 无不欢喜"}, {"n": 95, "title": "曹丕称帝", "luck": "中上", "palace": "戌宫", "poem": ["事业功勤暮与朝", "荣华物态不胜饶", "报君记取金鸡叫", "福禄声名价倍高"], "shiyi": "志气功名之象，凡事守常大吉也。", "jieyue": "志气心动 守己未迟 金鸡报语 无不欢喜"}, {"n": 96, "title": "窦燕山积善", "luck": "上上", "palace": "戌宫", "poem": ["巍巍宝塔不寻常", "八面玲珑尽放光", "劝汝志心勤顶礼", "天龙拥护降千祥"], "shiyi": "福德现身之象，凡事大吉大利也。", "jieyue": "这些福份 众人皆见 不用心忙 福德前定"}, {"n": 97, "title": "六出祁山", "luck": "下下", "palace": "亥宫", "poem": ["园林月色摇疏影", "恍若铺成满地琼", "几度童儿来收拾", "岂知收拾总成空"], "shiyi": "当风点烛之象，凡事虚名少利也。", "jieyue": "富贵在天 贫穷是命 不用求谋 皆是前定"}, {"n": 98, "title": "吉平遇难", "luck": "下下", "palace": "亥宫", "poem": ["经商出入事迟疑", "恐惹闲愁起是非", "如鸟飞投罗网陷", "相看能有几人知"], "shiyi": "守旧随缘之象，凡事不如意主凶也。", "jieyue": "守旧随时 待贵人至 若问诸般 主事定迟"}, {"n": 99, "title": "陶三春挂帅", "luck": "下平", "palace": "亥宫", "poem": ["等闲骑马著鞭来", "半有忧危半有财", "似火方烧头上屋", "天教一雨荡殃灾"], "shiyi": "半忧半喜之象，凡事只宜行善也。", "jieyue": "终身劳力 莫管是非 枷锁临身 怨尤自至"}, {"n": 100, "title": "三教谈道", "luck": "下下", "palace": "亥宫", "poem": ["欲就东兮欲就西", "逢人说事转痴迷", "登山不见神仙面", "莫若守常且待时"], "shiyi": "守常勿动之象，凡事宜待时吉也。", "jieyue": "完满灵签 尽报君知 依旧勿动 待等时至"}];
+const $ = id => document.getElementById(id);
+const CN = ["","一","二","三","四","五","六","七","八","九","十"];
+function cnNum(n){
+  if(n===100) return "一百";
+  const t=Math.floor(n/10), o=n%10;
+  return (t>1?CN[t]:"")+(t?"十":"")+CN[o];
+}
+function luckClass(l){
+  if(["上上","大吉"].includes(l)) return "luck-best";
+  if(["上吉","上中","上平","上","中上"].includes(l)) return "luck-good";
+  if(["中中","中平","中"].includes(l)) return "luck-mid";
+  if(["中下","下中","下平"].includes(l)) return "luck-low";
+  return "luck-bad";
+}
+let drawing=false, history=[], shengStreak=0, jiaoTotal=0;
+
+function draw(){
+  if(drawing) return;
+  drawing=true;
+  const btn=$("drawBtn"); btn.disabled=true;
+  $("result").classList.remove("show"); $("result").style.display="none";
+  $("jiaoCard").style.display="none"; $("againWrap").style.display="none";
+  const stick=$("stick"); stick.classList.remove("out");
+  $("hint").textContent="摇签中，心中默念所问之事……";
+  $("tube").classList.add("shaking");
+  const q = QIAN[Math.floor(Math.random()*QIAN.length)];
+  setTimeout(()=>{
+    $("tube").classList.remove("shaking");
+    $("stickText").textContent = "第"+cnNum(q.n)+"签";
+    stick.classList.add("out");
+    $("hint").textContent="签已落定，展开签纸……";
+    setTimeout(()=>{ showResult(q); drawing=false; btn.disabled=false; }, 850);
+  }, 1600);
+}
+function showResult(q){
+  const ask = $("ask").value.trim() || "2027 年命运";
+  $("rAsk").textContent = ask;
+  $("rNo").textContent = "第 " + cnNum(q.n) + " 签";
+  $("rTitle").textContent = q.title;
+  const luck=$("rLuck"); luck.textContent=q.luck; luck.className="badge "+luckClass(q.luck);
+  $("rPalace").textContent = q.palace;
+  $("rPoem").innerHTML = q.poem.map(l=>"<div>"+l+"</div>").join("");
+  $("rShiyi").textContent = q.shiyi;
+  $("rJieyue").textContent = q.jieyue;
+  const r=$("result"); r.style.display="block";
+  requestAnimationFrame(()=>r.classList.add("show"));
+  $("jiaoCard").style.display="block";
+  $("againWrap").style.display="block";
+  $("hint").textContent="此签已出，可掷筊确认，或再抽一签";
+  shengStreak=0; jiaoTotal=0;
+  $("jiaoResult").textContent="";
+  $("jiaoCount").textContent="连掷三次圣杯，方为菩萨确认此签";
+  $("cup1").className="cup"; $("cup2").className="cup";
+  history.unshift({q:q, ask:ask});
+  renderHistory();
+  r.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function renderHistory(){
+  if(!history.length) return;
+  $("history").classList.add("show");
+  $("histList").innerHTML = history.map((h,i)=>
+    "<li><span>第"+cnNum(h.q.n)+"签 · "+h.q.title+"</span><span>"+h.q.luck+" · "+h.q.palace+"</span></li>"
+  ).join("");
+}
+function tossJiao(){
+  const c1=$("cup1"), c2=$("cup2");
+  [c1,c2].forEach(c=>{ c.classList.remove("toss"); void c.offsetWidth; c.classList.add("toss"); });
+  const a=Math.random()<0.5, b=Math.random()<0.5; // true=凸面朝上
+  setTimeout(()=>{
+    c1.className="cup"+(a?"":" flat"); c2.className="cup"+(b?"":" flat");
+    jiaoTotal++;
+    let name, desc;
+    if(a!==b){ name="圣杯"; desc="一阴一阳，菩萨应允"; shengStreak++; }
+    else if(a&&b){ name="笑杯"; desc="双阳朝上，菩萨笑而不答"; shengStreak=0; }
+    else { name="阴杯"; desc="双阴朝上，此签未得确认"; shengStreak=0; }
+    $("jiaoResult").textContent = name+" · "+desc;
+    if(shengStreak>=3){
+      $("jiaoCount").textContent="三圣杯已成，此签确认无误 🙏";
+    }else{
+      $("jiaoCount").textContent="已掷 "+jiaoTotal+" 次 · 连圣 "+shengStreak+" / 3";
+    }
+  }, 660);
+}
+$("drawBtn").addEventListener("click", draw);
+$("againBtn").addEventListener("click", ()=>{
+  window.scrollTo({top:0, behavior:"smooth"});
+  setTimeout(draw, 350);
+});
+$("jiaoBtn").addEventListener("click", tossJiao);
+</script>
+</body>
+</html>
